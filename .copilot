@@ -1,9 +1,9 @@
-applyTo: '**/*.cs'	
+applyTo: ['**/*.cs', '**/*.md']
 
 # Copilot Instructions for This Repository
 
 ## General Guidelines
-- This is a utilities project targeting .NET 10.0. 
+- This is a template repository for .NET 10.0 projects.
 - Prefer Blazor Server patterns over Razor Pages or MVC.
 - Use latest C# features when possible.
 - Follow existing naming conventions and file organization.
@@ -20,28 +20,29 @@ applyTo: '**/*.cs'
 - Use XML documentation comments for public APIs.
 
 ## Namespaces
-- Use file-scoped namespaces that match folder structure
+- Use file-scoped namespaces that match folder structure.
+- When opening .cs files with old-style block namespaces, automatically convert them to file-scoped namespaces.
 
 ## Immutability
-- Prefer immutable types unless mutibility is requested
-- Prefer records over classes for immutable types
+- Prefer immutable types unless mutability is requested.
+- Prefer records over classes for immutable types.
 
 ## File Organization
-- Define one type per file
-- Do not suggest style reformatting of existing code i.e(removing spaces inside parentheses)
+- Define one type per file.
+- Do not suggest style reformatting of existing code (e.g., removing spaces inside parentheses).
 
 ## Record Design
-- Define record's properties on smae line with record declaration.
-- Accompany each record `<name>` with `<name>`Factory static factory class
-- Place the factory class in the same file as the record
-- Expose static `Create` method in the factory class of instantiation
+- Define record's properties on same line with record declaration.
+- Accompany each record `<name>` with `<name>Factory` static factory class.
+- Place the factory class in the same file as the record.
+- Expose static `Create` method in the factory class for instantiation.
 - Place argument validation in the `Create` method.
-- Never use record constructor when there is a factory method
+- Never use record constructor when there is a factory method.
 - Use immutable collections in records unless requested otherwise.
-- Use `Immutable<T>` in records whenever possible.
-- Define record behavior in extension methods in other static classes
+- Use `ImmutableArray<T>` or `ImmutableList<T>` in records whenever possible.
+- Define record behavior in extension methods in other static classes.
 
-# Discriminated Union Design
+## Discriminated Union Design
 - Use discriminated unions for types that can be one of several known types.
 - Prefer using `OneOf` or similar libraries for discriminated unions.
 - Prefer using records for union cases.
@@ -50,6 +51,11 @@ applyTo: '**/*.cs'
 - Use pattern matching to handle union cases.
 - Expose one static method for each case in the union type.
 - Follow all other record design guidelines for union cases.
+
+## Collections
+- Prefer collection expressions (e.g., `[item1, item2]`) over explicit constructors.
+- Use `ImmutableArray<T>`, `ImmutableList<T>`, or `ImmutableDictionary<TKey, TValue>` for immutable collections.
+- Use `List<T>`, `Dictionary<TKey, TValue>` for mutable collections when explicitly needed.
 
 ## Blazor-Specific
 - Use `.razor` files for UI components.
@@ -65,23 +71,22 @@ applyTo: '**/*.cs'
 ## Error Handling
 - Use try/catch for all external service calls and log exceptions.
 - Return meaningful error messages for failures.
+- Use `Result<T>` or `OneOf<TSuccess, TError>` patterns for operation results.
 
 ## Comments
 - Use comments to explain complex logic, but avoid redundant comments.
+- Prefer self-documenting code over excessive comments.
 
-## Collections
-- Prefer collection expression-bodied
-
-## Example Patterns
+## XML Documentation
+- Provide XML documentation for all public types and members.
+- Include `<summary>`, `<param>`, and `<returns>` tags where appropriate.
+- Document exceptions with `<exception>` tags.
 
 ## Do Not
 - Do not use obsolete .NET APIs.
 - Do not hardcode sensitive information.
 - Do not use dynamic or reflection unless necessary.
 - Do not touch header comments in existing files.
-
-## XML Documentation
-- Provide XML documentation for all public types and members.
 
 ## Readme Files
 - Include a README.md file in each project with setup and usage instructions.
@@ -90,6 +95,6 @@ applyTo: '**/*.cs'
 - Link to relevant documentation and resources.
 - Use markdown formatting for clarity.
 - Keep the README concise and focused.
-- Use only github flavoured markdown and emojis where appropriate.
+- Use only GitHub flavored markdown and emojis where appropriate.
 
 # End of Copilot Instructions
