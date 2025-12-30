@@ -1,0 +1,66 @@
+<Project>
+  <PropertyGroup>
+    <Company>EagleViewEnt</Company>
+    <Authors>EagleViewEnt</Authors>
+    <RepositoryUrl>https://github.com/EagleViewEnt/Utilities</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- NuGet packaging defaults for all projects -->
+    <IsPackable>true</IsPackable>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile Condition="Exists('README.md')">README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
+    
+    <!-- Package output directory - use .\packages instead of default location -->
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$(MSBuildThisFileDirectory)packages</PackageOutputPath>
+  </PropertyGroup>
+
+  <!-- Suppress XML documentation warnings for test projects -->
+  <PropertyGroup Condition="$(MSBuildProjectName.Contains('Tests'))">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- MinVer configuration for automatic versioning from git tags -->
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- MinVer: Use tag prefixes to version each project independently -->
+    <!-- Example tags: core-v1.0.0, media-v1.5.3, efcore-v1.0.2 -->
+    
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Core'">core-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Media'">media-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilites.EFCore'">efcore-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Financial'">financial-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Encryption'">encryption-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Logging'">logging-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Windows'">windows-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Mapping'">mapping-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Localization'">localization-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Serialization.Json'">json-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.Serialization.Xml'">xml-v</MinVerTagPrefix>
+    <MinVerTagPrefix Condition="'$(MSBuildProjectName)' == 'EagleViewEnt.Utilities.External'">external-v</MinVerTagPrefix>
+    
+    <!-- Default minimum version for projects without tags -->
+    <MinVerMinimumMajorMinor>1.0</MinVerMinimumMajorMinor>
+    
+    <!-- Default pre-release phase for untagged commits -->
+    <MinVerDefaultPreReleaseIdentifiers>preview.0</MinVerDefaultPreReleaseIdentifiers>
+    
+    <!-- Verbosity: show MinVer output during build (diagnostic, minimal, normal, detailed, or quiet) -->
+    <MinVerVerbosity>normal</MinVerVerbosity>
+  </PropertyGroup>
+</Project>

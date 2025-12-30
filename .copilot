@@ -1,0 +1,95 @@
+applyTo: '**/*.cs'	
+
+# Copilot Instructions for This Repository
+
+## General Guidelines
+- This is a utilities project targeting .NET 10.0. 
+- Prefer Blazor Server patterns over Razor Pages or MVC.
+- Use latest C# features when possible.
+- Follow existing naming conventions and file organization.
+- Use dependency injection for services.
+- Prefer async/await for I/O and service calls.
+- Use `Serilog` for logging.
+- Place static web assets in `wwwroot` and ensure they are accessible via `_content/{ProjectName}/`.
+
+## Coding Style
+- Use PascalCase for class, method, and property names.
+- Use camelCase for local variables and parameters.
+- Use explicit access modifiers.
+- Prefer expression-bodied members for simple properties and methods.
+- Use XML documentation comments for public APIs.
+
+## Namespaces
+- Use file-scoped namespaces that match folder structure
+
+## Immutability
+- Prefer immutable types unless mutibility is requested
+- Prefer records over classes for immutable types
+
+## File Organization
+- Define one type per file
+- Do not suggest style reformatting of existing code i.e(removing spaces inside parentheses)
+
+## Record Design
+- Define record's properties on smae line with record declaration.
+- Accompany each record `<name>` with `<name>`Factory static factory class
+- Place the factory class in the same file as the record
+- Expose static `Create` method in the factory class of instantiation
+- Place argument validation in the `Create` method.
+- Never use record constructor when there is a factory method
+- Use immutable collections in records unless requested otherwise.
+- Use `Immutable<T>` in records whenever possible.
+- Define record behavior in extension methods in other static classes
+
+# Discriminated Union Design
+- Use discriminated unions for types that can be one of several known types.
+- Prefer using `OneOf` or similar libraries for discriminated unions.
+- Prefer using records for union cases.
+- Use a single file for the union type and its cases.
+- Use a static factory method to create instances of the union type.
+- Use pattern matching to handle union cases.
+- Expose one static method for each case in the union type.
+- Follow all other record design guidelines for union cases.
+
+## Blazor-Specific
+- Use `.razor` files for UI components.
+- Use partial classes for code-behind logic.
+- Register services in `Program.cs` or via DI extension methods.
+- For static files in plugins, ensure they are copied to the appropriate `_content` path and registered with `UseStaticFiles`.
+
+## Plugin Architecture
+- Plugins should implement the appropriate interfaces (e.g., `IPlugin`, `ICustomerPlugin`).
+- Plugins may be loaded dynamically; avoid direct project references when possible.
+- Static files for plugins should be served from their own `wwwroot` and registered at runtime.
+
+## Error Handling
+- Use try/catch for all external service calls and log exceptions.
+- Return meaningful error messages for failures.
+
+## Comments
+- Use comments to explain complex logic, but avoid redundant comments.
+
+## Collections
+- Prefer collection expression-bodied
+
+## Example Patterns
+
+## Do Not
+- Do not use obsolete .NET APIs.
+- Do not hardcode sensitive information.
+- Do not use dynamic or reflection unless necessary.
+- Do not touch header comments in existing files.
+
+## XML Documentation
+- Provide XML documentation for all public types and members.
+
+## Readme Files
+- Include a README.md file in each project with setup and usage instructions.
+- Update README files when significant changes are made.
+- Include examples of how to use key features.
+- Link to relevant documentation and resources.
+- Use markdown formatting for clarity.
+- Keep the README concise and focused.
+- Use only github flavoured markdown and emojis where appropriate.
+
+# End of Copilot Instructions
