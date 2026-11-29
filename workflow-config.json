@@ -1,6 +1,6 @@
 {
   "workflow": {
-    "dotnet-version": "10.0.x",
+    "dotnet-version": "11.0.x",
     "build-configuration": "Release",
     "run-tests": true,
     "enable-code-coverage": true,
