@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
   <PropertyGroup>
     <Company>EagleViewEnt</Company>
     <Authors>EagleViewEnt</Authors>
@@ -56,6 +56,6 @@
     <PackageVersion Include="coverlet.collector" Version="6.0.2" />
     <!-- Tools/analyzers resolved by CPM (referenced in Directory.Build.props) -->
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="10.0.100" PrivateAssets="all" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.100" PrivateAssets="all" />
   </ItemGroup>
 </Project>
